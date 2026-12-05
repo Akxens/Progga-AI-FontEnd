@@ -10,7 +10,10 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BACKEND_URL: BACKEND_URL,
   },
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "i.ytimg.com" },
+      { protocol: "https", hostname: "res.cloudinary.com" },
+    ],
   },
 };
 
