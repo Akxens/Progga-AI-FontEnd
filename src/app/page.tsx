@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, ArrowUpRight, BookOpen, Calculator, Camera, ChartNoAxesCombined, FlaskConical, ListChecks, MessageCircleQuestion, PlayCircle, Plus, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUp, ChevronRight, Languages, Menu, X, ArrowUpRight, BookOpen, Calculator, Camera, ChartNoAxesCombined, FlaskConical, ListChecks, MessageCircleQuestion, PlayCircle, Plus, ShieldCheck } from "lucide-react";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Wings } from "@/components/landing/Wings";
+import { Journey } from "@/components/landing/Journey";
 import { PoweredBy } from "@/components/landing/PoweredBy";
 import { ProblemFlow } from "@/components/landing/ProblemFlow";
 import { FlyingTutor } from "@/components/landing/FlyingTutor";
@@ -26,9 +27,11 @@ export default function Landing() {
         <Hero />
         <PoweredBy />
         <Wings />
+        <Journey />
         <HowItWorks />
         <Features />
         <Parents />
+        <StudyStarters />
       </main>
       <Footer />
     </div>
@@ -37,20 +40,38 @@ export default function Landing() {
 
 function Nav() {
   const { t } = useT();
+  const menu = useRef<HTMLElement>(null);
+  const links = [
+    ["#wings", "landing.whatIsProgga"],
+    ["#classes", "landing.classes"],
+    ["#how", "landing.navHow"],
+    ["#features", "landing.navFeatures"],
+    ["#parents", "landing.navParents"],
+  ] as const;
   return (
     <header className={styles.header}>
       <div className={styles.bar}>
         <Link href="/" aria-label="Progga AI"><Logo size={32} /></Link>
-        <nav>
-          <a href="#how">{t("landing.navHow")}</a>
-          <a href="#features">{t("landing.navFeatures")}</a>
-          <a href="#parents">{t("landing.navParents")}</a>
+        <nav className={styles.desktopNav}>
+          {links.map(([href, label]) => <a key={href} href={href}>{t(label)}</a>)}
         </nav>
         <div className={styles.actions}>
           <LanguageSwitcher plain />
           <Link href="/login" className={styles.login}>{t("landing.login")}</Link>
           <Link href="/signup" className={styles.start}>{t("landing.start")} <ArrowUpRight size={17} /></Link>
+          <button className={styles.menuButton} popoverTarget="main-menu" aria-label={t("landing.menu")}>
+            <Menu size={22} />
+          </button>
         </div>
+        <nav id="main-menu" ref={menu} popover="auto" className={styles.mobileNav}
+          aria-label={t("landing.menu")} onClick={() => menu.current?.hidePopover()}>
+          <button aria-label={t("landing.closeMenu")}><X size={21} /></button>
+          {links.map(([href, label]) => (
+            <a key={href} href={href}>{t(label)}<ChevronRight size={17} /></a>
+          ))}
+          <Link href="/login">{t("landing.login")}<ArrowUpRight size={17} /></Link>
+          <Link href="/signup">{t("landing.start")}<ArrowUpRight size={17} /></Link>
+        </nav>
       </div>
     </header>
   );
@@ -78,10 +99,10 @@ function Hero() {
   return (
     <section className={styles.hero}>
       <div className={styles.intro}>
-        <div className={styles.badge}>
+        <a href="#classes" className={styles.badge}>
           <BookOpen size={17} />
-          {t("landing.chip")} <span>•</span> {t("landing.classes")}
-        </div>
+          {t("landing.chip")} <span>•</span> {t("landing.classes")} <ChevronRight size={14} />
+        </a>
         <h1>{t("landing.titleA")} <span>{t("landing.titleB")}</span></h1>
         <p>{t("landing.heroBody")}</p>
       </div>
@@ -89,6 +110,7 @@ function Hero() {
         <form onSubmit={e => { e.preventDefault(); ask(question); }}>
           {photo && <PhotoPreview src={photo.url} onRemove={() => setPhoto(null)} />}
           <textarea
+            id="ask-progga"
             value={question}
             onChange={e => setQuestion(e.target.value)}
             onKeyDown={e => {
@@ -211,12 +233,44 @@ function Parents() {
   );
 }
 
+function StudyStarters() {
+  const { t } = useT();
+  const questions = [
+    [Calculator, "landing.fractionsQuestion"],
+    [FlaskConical, "landing.iceQuestion"],
+    [Languages, "landing.englishQuestion"],
+  ] as const;
+
+  return (
+    <section className={styles.starters}>
+      <div className={styles.wrap}>
+        <div>
+          <h2>{t("landing.starterTitle")}</h2>
+          <p>{t("landing.starterBody")}</p>
+          <a href="#ask-progga">{t("landing.ownQuestion")} <ArrowUp size={16} /></a>
+        </div>
+        <ul>
+          {questions.map(([Icon, key]) => (
+            <li key={key}>
+              <Link href={{ pathname: "/tutor", query: { q: t(key) } }}>
+                <Icon size={19} aria-hidden />
+                <span>{t(key)}</span>
+                <ArrowRight size={17} aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   const { t } = useT();
   return (
     <footer className={styles.footer}>
       <div className={styles.wrap}>
-        <Link href="/"><Logo size={29} /></Link>
+        <Link href="/" aria-label="Progga AI"><Logo size={29} /></Link>
         <span>© {new Date().getFullYear()} Progga AI</span>
         <nav>
           <a href="#how">{t("landing.navHow")}</a>

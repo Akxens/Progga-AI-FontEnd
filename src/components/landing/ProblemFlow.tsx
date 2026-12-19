@@ -48,9 +48,9 @@ export function ProblemFlow() {
 function ChatPreview({ topic, switchTopic }: { topic: Topic; switchTopic: (t: Topic) => void }) {
   const { t, n } = useT();
   const reduced = useReducedMotion();
-  const tablet = useRef<HTMLDivElement>(null);
+  const phone = useRef<HTMLDivElement>(null);
   const log = useRef<HTMLDivElement>(null);
-  const visible = useInView(tablet, { amount: .45 });
+  const visible = useInView(phone, { amount: .45 });
   const [play, setPlay] = useState<boolean | null>(null);
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>("prompt");
@@ -141,7 +141,7 @@ function ChatPreview({ topic, switchTopic }: { topic: Topic; switchTopic: (t: To
           ))}
         </ol>
       </div>
-      <div className={styles.tablet} ref={tablet}>
+      <div className={styles.phone} ref={phone}>
         <div className={styles.status} aria-hidden="true">
           <span>9:41</span>
           <Wifi size={13} strokeWidth={2.6} />

@@ -3,8 +3,8 @@
 import clsx from "clsx";
 import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, Check, ChevronDown, Sparkles } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState } from "react";
 import useSWR, { useSWRConfig } from "swr";
 import { ProggaBot } from "@/components/brand/ProggaBot";
 import { ChatHeader } from "@/components/chat/ChatHeader";
@@ -28,14 +28,27 @@ const PLANNING_LINES: TKey[] = ["learn.plan1", "learn.plan2", "learn.plan3", "le
  * "Start a lesson": choose a class, a subject and a topic from its NCTB book,
  * and Progga teaches it from the basics up to what that class needs, as a chat.
  */
-export default function StartLesson() {
+// reads ?grade= and ?subject=, so it needs a Suspense boundary for the static build
+export default function StartLessonPage() {
+  return (
+    <Suspense>
+      <StartLesson />
+    </Suspense>
+  );
+}
+
+function StartLesson() {
   const router = useRouter();
   const { user, refreshHistory } = useChatLayout();
   const { t, n, ui } = useT();
   const { gradeLabel, classNo } = useFormat();
   const { mutate } = useSWRConfig();
-  const [grade, setGrade] = useState(Math.min(10, Math.max(3, user.grade ?? 6)));
-  const [subject, setSubject] = useState<string | null>(null);
+  // the landing page's class picker links here with ?grade= (and maybe ?subject=)
+  const params = useSearchParams();
+  const linkGrade = Number(params.get("grade"));
+  const [grade, setGrade] = useState(GRADES.includes(linkGrade) ? linkGrade : Math.min(10, Math.max(3, user.grade ?? 6)));
+  const [subject, setSubject] = useState<string | null>(params.get("subject"));
+  const lastGrade = useRef(grade);
   const [pick, setPick] = useState<Pick | null>(null);
   const [custom, setCustom] = useState("");
   const [open, setOpen] = useState<number | null>(0);
@@ -58,11 +71,17 @@ export default function StartLesson() {
   const palette = user.skin?.palette ?? paletteFor(user.avatarSkin);
   const chosen: Pick | null = custom.trim() ? { topic: custom.trim() } : pick;
 
-  // a different class has a different book
+  // a different class has a different book (but keep a subject that came in with the link)
   useEffect(() => {
+    if (lastGrade.current === grade) return;
+    lastGrade.current = grade;
     setSubject(null);
     setPick(null);
   }, [grade]);
+  // a linked subject this class doesn't have is dropped once the list arrives
+  useEffect(() => {
+    if (subject && subjectsData && !subjectsData.subjects.some((x) => x.id === subject)) setSubject(null);
+  }, [subject, subjectsData]);
   useEffect(() => {
     setPick(null);
     setOpen(0);
