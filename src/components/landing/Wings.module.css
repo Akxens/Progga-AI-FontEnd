@@ -1,0 +1,72 @@
+.wings {
+  border-top: 1px solid #e8eef6;
+  padding-block: clamp(50px, 5vw, 76px);
+}
+.inner { width: min(88%, 1120px); margin-inline: auto; }
+.intro {
+  display: grid;
+  grid-template-columns: 42% 54%;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+.intro span { color: var(--accent); font-size: 13px; font-weight: 600; }
+.intro h2 { margin-top: 7px; }
+.intro p { max-width: 60ch; }
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.figure {
+  --tone: #265ed7;
+  --wash: #c3d9ff;
+  --tint: #edf4ff;
+  height: 124px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--tone);
+  background: linear-gradient(130deg, white -65%, var(--tint) 80%);
+  border-radius: 14px;
+  isolation: isolate;
+}
+.list li:nth-child(2) .figure { --tone: #087b78; --wash: #ade7da; --tint: #e6f8f5; }
+.list li:nth-child(3) .figure { --tone: #6550bd; --wash: #d9d0ff; --tint: #f1efff; }
+.list li:nth-child(4) .figure { --tone: #106da1; --wash: #b9e5fc; --tint: #e8f6fe; }
+.figure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(currentColor .85px, transparent 1px) center / 13px 13px;
+  mask-image: radial-gradient(ellipse, black 30%, transparent 75%);
+  opacity: .24;
+  z-index: -1;
+}
+.figure svg { width: 124px; max-width: 80%; }
+.figure span {
+  position: absolute;
+  left: 15px;
+  top: 11px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.list h3 { margin: 19px 0 8px; }
+.list p { font-size: 14px; line-height: 1.65; }
+@media (max-width: 1050px) {
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+}
+@media (max-width: 840px) {
+  .inner { width: min(89%, 580px); }
+  .intro { display: block; margin-bottom: 26px; }
+  .intro p { margin-top: 12px; }
+}
+@media (max-width: 570px) {
+  .list { grid-template-columns: 1fr; gap: 23px; }
+  .list li { display: grid; grid-template-columns: 23% 1fr; gap: 16px; }
+  .list h3 { margin: 0 0 6px; font-size: 16px; }
+  .figure { height: auto; aspect-ratio: 1; border-radius: 12px; align-self: start; }
+  .figure span { display: none; }
+  .figure svg { max-width: 96%; }
+}

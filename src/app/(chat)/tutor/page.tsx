@@ -20,6 +20,7 @@ import { paletteFor } from "@/lib/skins";
 import { EXAMPLES, EXAMPLES_BN, previewAsMessage, startTutorSession } from "@/lib/tutor";
 import type { PreviewMessage } from "@/lib/types";
 import { useEngine, useEngineChoice } from "@/lib/useEngine";
+import { takeTutorPhoto } from "@/lib/tutorPhoto";
 import { useTypingPlaceholder } from "@/lib/useTypingPlaceholder";
 
 const PLANNING_LINES: TKey[] = ["ask.plan1", "ask.plan2", "ask.plan3", "ask.plan4"];
@@ -65,6 +66,7 @@ function NewChat() {
   }, []);
 
   // "New question" from the sidebar → start fresh
+  const landingPhoto = useRef<File | undefined>(undefined);
   const fresh = params.get("new");
   useEffect(() => {
     abortRef.current?.abort();
@@ -76,6 +78,11 @@ function NewChat() {
     setPreviewUrl(null);
     setBlocked(null);
     setError(null);
+    if (!fresh && wantPhoto) {
+      // Reuse on the development Strict Mode effect replay.
+      landingPhoto.current ??= takeTutorPhoto(params.get("photo"));
+      pickImage(landingPhoto.current);
+    }
     composer.current?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fresh]);

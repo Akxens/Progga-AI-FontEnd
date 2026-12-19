@@ -1,0 +1,42 @@
+@media (prefers-reduced-motion: no-preference) {
+  .pose { transition: transform .36s ease-out; }
+  .hovering { animation: hover 3.6s ease-in-out infinite; }
+  .jump { animation: hover .52s ease-in-out 4; }
+  .blink { animation: blink 4.8s ease-in-out infinite; }
+  .scan { animation: scan 2.6s ease-in-out infinite; }
+  .star, .speak { transform-box: fill-box; transform-origin: center; }
+  .star { animation: sparkle 1s ease-in-out infinite; }
+  .speak { animation: speak .72s ease-in-out infinite; }
+  .question { animation: hover 2s ease-in-out infinite; }
+  .dot { animation: bounce 1.2s ease-in-out infinite; }
+}
+
+@keyframes hover { 50% { transform: translateY(-32px); } }
+@keyframes scan { 45%, 60% { transform: translate(29px, -22px); } }
+@keyframes blink {
+  0%, 91%, 99%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(.08); }
+}
+@keyframes sparkle { 50% { transform: scale(.55) rotate(24deg); opacity: .6; } }
+@keyframes speak { 25%, 80% { transform: scale(.8, .25); } 50% { transform: scale(.6, .85); } }
+@keyframes bounce { 35% { transform: translateY(-30px); opacity: .45; } 70% { transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .leftArm { transform-origin: 488px 706px; animation: present 15.6s ease-in-out infinite; }
+  .rightArm { transform-origin: 944px 720px; animation: wave 15.6s ease-in-out infinite; }
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(-39deg); }
+  4%, 10%, 16% { transform: rotate(-63deg); }
+  7%, 13% { transform: rotate(-38deg); }
+  22%, 41%, 88% { transform: rotate(0deg); }
+  52%, 57% { transform: rotate(-55deg); }
+  64% { transform: rotate(-12deg); }
+  72%, 78% { transform: rotate(-51deg); }
+}
+@keyframes present {
+  0%, 100% { transform: rotate(15deg); }
+  23%, 28% { transform: rotate(47deg); }
+  38%, 56%, 90% { transform: rotate(0deg); }
+  72%, 78% { transform: rotate(52deg); }
+}

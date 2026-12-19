@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, ChevronDown, Languages } from "lucide-react";
+import { Check, ChevronDown, Globe, Languages } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useT, type TKey } from "@/i18n";
 import type { Language } from "@/lib/types";
@@ -15,7 +15,7 @@ const OPTIONS: { id: Language; label: TKey; short: TKey; hint: TKey; badge: stri
 ];
 
 /** Top-bar language picker. Changes the interface AND the language Progga's AI replies in. */
-export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
+export function LanguageSwitcher({ compact = false, plain = false }: { compact?: boolean; plain?: boolean }) {
   const { lang, setLang, t } = useT();
   const { toast } = useCelebrate();
   const [open, setOpen] = useState(false);
@@ -49,14 +49,14 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         className={clsx(
-          "flex items-center gap-1.5 rounded-2xl border-2 border-line bg-white font-display font-extrabold text-ink transition-colors hover:border-brand-200 hover:bg-brand-50",
-          compact ? "h-11 px-2.5" : "px-3 py-2",
+          plain ? "flex items-center gap-1 py-2 font-bold hover:text-brand-600" : "flex items-center gap-1.5 rounded-2xl border-2 border-line bg-white font-display font-extrabold text-ink transition-colors hover:border-brand-200 hover:bg-brand-50",
+          plain ? "" : compact ? "h-11 px-2.5" : "px-3 py-2",
         )}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t("lang.label")}
       >
-        <Languages size={17} className="text-brand-500" />
+        {plain ? <Globe size={17} /> : <Languages size={17} className="text-brand-500" />}
         <span className="text-sm">{t(current.short)}</span>
         <ChevronDown size={15} className={clsx("text-ink-muted transition-transform", open && "rotate-180")} />
       </button>
@@ -69,7 +69,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-3xl border border-line bg-white p-1.5 shadow-lift"
+            className={clsx(plain ? "left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 sm:translate-x-0" : "right-0", "absolute top-full z-50 mt-2 w-64 overflow-hidden rounded-3xl border border-line bg-white p-1.5 shadow-lift")}
           >
             <li className="px-3 pb-1 pt-2 text-[11px] font-extrabold uppercase tracking-wider text-ink-muted">{t("lang.label")}</li>
             {OPTIONS.map((o) => (
